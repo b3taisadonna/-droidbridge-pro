@@ -1,19 +1,33 @@
 {
   "manifest_version": 3,
   "name": "DroidBridge Pro — ADB Companion",
-  "version": "2.4.0",
-  "description": "WebUSB-ADB-Verbindung, WLAN-ADB-Konfiguration, RTT-Ping, Speicherbereinigung und Schnell-Skripte direkt in Chrome.",
-  "permissions": [
-    "storage",
-    "alarms",
-    "notifications"
-  ],
+  "short_name": "DroidBridge",
+  "version": "3.0.0",
+  "description": "WLAN-ADB-Konfiguration, Speicherbereinigung und Schnell-Skripte für Fire TV & Android-Geräte — für Chrome und Opera.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "DroidBridge Pro öffnen"
+    "default_title": "DroidBridge Pro öffnen",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
   },
   "background": {
     "service_worker": "background.js"
   },
-  "options_page": "options.html"
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ]
 }

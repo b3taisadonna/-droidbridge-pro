@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>DroidBridge Pro — Einstellungen</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="options-body">
+  <header>
+    <img src="icons/icon48.png" alt="">
+    <h1>DroidBridge Pro — Einstellungen</h1>
+  </header>
+  <p class="muted">WLAN-ADB-Zugangsdaten für deinen Fire TV / dein Android-TV-Gerät und die Erinnerung an die Speicherbereinigung. Die Werte werden lokal im Browser gespeichert (Chrome &amp; Opera).</p>
+
+  <h2>Fire TV / Android-Gerät (WLAN-ADB)</h2>
+
+  <label class="field" for="ipAddress">IP-Adresse</label>
+  <input type="text" id="ipAddress" placeholder="192.168.178.42" autocomplete="off" spellcheck="false">
+
+  <label class="field" for="port">ADB-Port</label>
+  <input type="number" id="port" min="1" max="65535" step="1">
+
+  <label class="field" for="label">Bezeichnung (optional)</label>
+  <input type="text" id="label" placeholder="z. B. Fire TV Wohnzimmer" autocomplete="off">
+
+  <h2>Geplante Speicherbereinigung</h2>
+  <label class="field" for="cleanupInterval">Erinnerungsintervall</label>
+  <select id="cleanupInterval">
+    <option value="0">Deaktiviert</option>
+    <option value="6">Alle 6 Stunden</option>
+    <option value="12">Alle 12 Stunden</option>
+    <option value="24">Alle 24 Stunden (Standard)</option>
+    <option value="168">Alle 7 Tage</option>
+  </select>
+  <p class="hint">Die App erinnert dich per Benachrichtigung, die Caches am Fire TV zu leeren. In der Android-App geht das direkt über „Apps → Laufende Aufgaben → Caches leeren“.</p>
+
+  <div class="row">
+    <button id="save" type="button">Speichern</button>
+    <button id="resetDefaults" class="secondary" type="button">Standardwerte wiederherstellen</button>
+  </div>
+  <div class="status" id="status" role="status"></div>
+
+  <h2>Hinweise</h2>
+  <p class="hint">
+    Am Fire TV müssen „ADB-Debugging“ und „Apps aus unbekannten Quellen“ aktiviert sein
+    (Einstellungen → Mein Fire TV → Entwickleroptionen). Handy und Fire TV müssen im selben WLAN sein.
+    Die Verbindung selbst baut die Android-App DroidBridge Pro auf — diese Extension verwaltet
+    nur Konfiguration, Skripte und Erinnerungen.
+  </p>
+
+  <script src="options.js"></script>
+</body>
+</html>

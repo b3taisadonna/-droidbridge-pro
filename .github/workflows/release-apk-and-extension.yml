@@ -1,9 +1,9 @@
-name: Build APK & Chrome Extension Release
+name: Build APK & Browser Extension (Chrome/Opera)
 
 on:
   push:
-    branches: [ main, master ]
-    tags: [ "v*" ]
+    branches: [main, master]
+    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
@@ -17,26 +17,65 @@ jobs:
       - name: Repository auschecken
         uses: actions/checkout@v4
 
-      - name: Chrome Extension (Manifest V3) packen
+      - name: JDK 17 einrichten
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Android SDK einrichten
+        uses: android-actions/setup-android@v3
+
+      - name: Android SDK Platform 35 + Build-Tools installieren
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Unit-Tests ausführen
+        working-directory: android-app
+        run: ./gradlew testDebugUnitTest --console=plain
+
+      - name: Debug-APK bauen (release-fähig signiert für Downloads)
+        working-directory: android-app
+        run: ./gradlew assembleDebug --console=plain
+
+      - name: APK benennen
         run: |
+          VERSION="${GITHUB_REF_NAME}"
+          if [ "${GITHUB_REF_TYPE}" != "tag" ]; then VERSION="dev-${GITHUB_SHA::7}"; fi
           mkdir -p dist
-          (cd chrome-extension && zip -r "../dist/DroidBridge-Pro-Chrome-Extension-MV3.zip" .)
+          cp android-app/app/build/outputs/apk/debug/app-debug.apk "dist/DroidBridge-Pro-${VERSION}.apk"
+          echo "APK_NAME=DroidBridge-Pro-${VERSION}.apk" >> "$GITHUB_ENV"
           ls -la dist/
 
-      - name: GitHub Release mit Download-Links veröffentlichen
+      - name: Browser-Extension (Chrome/Opera, MV3) packen
+        run: |
+          (cd chrome-extension && zip -r "../dist/DroidBridge-Pro-Chrome-Opera-Extension-MV3.zip" . -x "*.DS_Store")
+          ls -la dist/
+
+      - name: Artefakte hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: droidbridge-build
+          path: dist/
+          if-no-files-found: error
+
+      - name: GitHub Release veröffentlichen (nur bei Tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.4.0-pro
-          name: DroidBridge Pro v2.4.0-pro
+          tag_name: ${{ github.ref_name }}
+          name: DroidBridge Pro ${{ github.ref_name }}
           body: |
-            ## DroidBridge Pro v2.4.0-pro
+            ## DroidBridge Pro ${{ github.ref_name }}
 
-            - Chrome Extension (Manifest V3) bereit zum Download
-            - Android APK folgt, sobald das Gradle-Projekt vollständig ist
+            - **Android-APK:** Fire-TV-ADB-Tool (Sideload, Dateimanager, App-/Task-Verwaltung, Screenshot/Video, Fernbedienung) — per WLAN mit dem Fire TV verbinden.
+            - **Browser-Extension:** Manifest V3 für Chrome und Opera (Opera: `opera://extensions` → Entwicklermodus → entpackte Erweiterung laden).
 
-            ### Download
-            - **Chrome Extension:** [DroidBridge-Pro-Chrome-Extension-MV3.zip](https://github.com/b3taisadonna/-droidbridge-pro/releases/download/v2.4.0-pro/DroidBridge-Pro-Chrome-Extension-MV3.zip)
+            ### Installation
+            1. APK aufs Handy laden und installieren.
+            2. Am Fire TV ADB-Debugging + „Apps aus unbekannten Quellen“ aktivieren.
+            3. In der App „Verbinden“ → IP scannen/eintippen → verbinden → „Zulassen“ am TV bestätigen.
           generate_release_notes: true
           files: |
-            dist/DroidBridge-Pro-Chrome-Extension-MV3.zip
-          fail_on_unmatched_files: false
+            dist/${{ env.APK_NAME }}
+            dist/DroidBridge-Pro-Chrome-Opera-Extension-MV3.zip
+          fail_on_unmatched_files: true

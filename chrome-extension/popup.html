@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>DroidBridge Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="popup-body">
+  <header>
+    <img src="icons/icon48.png" alt="">
+    <h1>DroidBridge Pro</h1>
+  </header>
+  <p class="muted">ADB Companion für Fire TV &amp; Android-Geräte (Chrome &amp; Opera).</p>
+
+  <div class="device-card" id="deviceCard">
+    <strong id="deviceLabel">Kein Gerät konfiguriert</strong>
+    <span id="deviceAddress">Bitte in den Einstellungen die IP-Adresse des Fire TV eintragen.</span>
+  </div>
+
+  <code class="command" id="adbCommand">adb connect …</code>
+
+  <h2>Schnell-Skripte</h2>
+  <ul class="scripts" id="scriptList"></ul>
+
+  <h2>Geplante Bereinigung</h2>
+  <p class="muted" id="cleanupInfo">—</p>
+
+  <div class="row">
+    <button id="openOptions" type="button">Einstellungen öffnen</button>
+  </div>
+  <p class="hint">Die eigentliche Verbindung zum Fire TV läuft über die Android-App DroidBridge Pro (Verbinden-Tab → „Netzwerk scannen“).</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

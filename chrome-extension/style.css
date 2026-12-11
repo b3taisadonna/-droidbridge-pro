@@ -1,0 +1,95 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #1d2129;
+  background: #ffffff;
+}
+
+.popup-body {
+  width: 340px;
+  padding: 14px 16px 16px;
+}
+
+.options-body {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+header img { width: 32px; height: 32px; }
+
+h1 { font-size: 17px; margin: 0; }
+h2 { font-size: 14px; margin: 18px 0 8px; }
+p.muted { color: #68707d; font-size: 12.5px; line-height: 1.45; }
+
+label.field {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin: 12px 0 4px;
+}
+
+input[type="text"], input[type="number"], select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #c3cad4;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fff;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  background: #f57c00;
+  color: #fff;
+}
+
+button:hover { background: #e65100; }
+button.secondary { background: #eef1f5; color: #1d2129; }
+button.secondary:hover { background: #dde3ec; }
+
+.row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.row button { flex: 1; }
+
+.device-card {
+  background: #e8f5e9;
+  border: 1px solid #b7dfbc;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 10px;
+}
+
+.device-card strong { display: block; font-size: 14px; }
+.device-card span { font-size: 12.5px; color: #3d5a41; }
+
+code.command {
+  display: block;
+  background: #15181d;
+  color: #a5e075;
+  border-radius: 6px;
+  padding: 9px 11px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12.5px;
+  margin-top: 10px;
+  word-break: break-all;
+}
+
+ul.scripts { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.6; }
+ul.scripts .cat { color: #68707d; font-size: 11.5px; }
+
+.status { min-height: 18px; font-size: 12.5px; color: #2e7d32; margin-top: 8px; }
+.hint { font-size: 12px; color: #68707d; margin-top: 6px; line-height: 1.45; }
